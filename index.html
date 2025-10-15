@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Word of the Day</title>
+<style>
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background: linear-gradient(135deg, #f9f9f9, #dceaff);
+    color: #333;
+    text-align: center;
+  }
+  .word {
+    font-size: 2.5em;
+    font-weight: bold;
+    margin-bottom: 0.5em;
+  }
+  .translation {
+    font-size: 1.5em;
+    color: #555;
+  }
+</style>
+</head>
+<body>
+<div class="word" id="word"></div>
+<div class="translation" id="translation"></div>
+
+<script>
+  // Список слов и переводов
+  const words = [
+    { eng: "Serendipity", ru: "Счастливая случайность" },
+    { eng: "Ephemeral", ru: "Эфемерный, мимолетный" },
+    { eng: "Eloquent", ru: "Красноречивый" },
+    { eng: "Ineffable", ru: "Неописуемый" },
+    { eng: "Labyrinth", ru: "Лабиринт" },
+    { eng: "Resilience", ru: "Устойчивость, жизнестойкость" },
+    { eng: "Quintessential", ru: "Самый характерный" },
+    { eng: "Mellifluous", ru: "Мелодичный, сладкозвучный" },
+    { eng: "Epiphany", ru: "Озарение" },
+    { eng: "Luminous", ru: "Светящийся, яркий" }
+  ];
+
+  // Функция выбора слова на день
+  function getWordOfTheDay() {
+    const start = new Date(2025, 0, 1); // 1 января 2025
+    const today = new Date();
+    const diffDays = Math.floor((today - start) / (1000 * 60 * 60 * 24));
+    const index = diffDays % words.length; // каждый день новое слово без повторов до конца списка
+    return words[index];
+  }
+
+  const wordOfTheDay = getWordOfTheDay();
+  document.getElementById("word").textContent = wordOfTheDay.eng;
+  document.getElementById("translation").textContent = wordOfTheDay.ru;
+</script>
+</body>
+</html>
